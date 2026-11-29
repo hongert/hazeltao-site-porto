@@ -91,7 +91,7 @@ window.PROJECTS = [
 		media: [
 			'Taohe_logo_motion_FIN.mp4',
 			'Taohe_field_0079.mp4', 'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
-			'Taohe_field_C9054.mp4', 'Taohe_field_C9025.mp4', 'Taohe_field_C9044.mp4', 'Taohe_field_C8986.mp4', 'Taohe_field_C8984.mp4',
+			'Taohe_field_C9054b.mp4', 'Taohe_field_C9025b.mp4', 'Taohe_field_C9044b.mp4', 'Taohe_field_C8984.mp4',
 			'Taohe_mobile_site_v3.mp4', 'Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg', 'Taohe_product_web-copy.jpg',
 			'Taohe_Stationary_Mockup.jpg', 'Taohe_pencil_mockup.jpg', 'Taohe_File_envelope.jpg', 'Taohe_PostCard_Mockup.jpg',
 			'Taohe_package.jpg', 'Taohe_tape_mockup.jpg', 'taohe_boxes.jpg',
@@ -106,9 +106,9 @@ window.PROJECTS = [
 				['Taohe_field_0021.mp4'],
 				['Taohe_field_0086.mp4'],
 				// 羊毛加工：手、梳毛机、原毛（Sony S-Log3 已还原成正常色彩）
-				['Taohe_field_C9054.mp4', 'Taohe_field_C9025.mp4'],
-				['Taohe_field_C9044.mp4'],
-				['Taohe_field_C8986.mp4', 'Taohe_field_C8984.mp4'],
+				['Taohe_field_C9054b.mp4', 'Taohe_field_C9025b.mp4'],
+				['Taohe_field_C9044b.mp4'],
+				['Taohe_field_C8984.mp4'],
 			] },
 			{ tag: 'Digital Design', rows: [
 				['Taohe_mobile_site_v3.mp4'],
@@ -141,7 +141,6 @@ window.PROJECTS = [
 		text: [
 			"My family dyes wool in Puyuan, China’s sweater town. When we started making our own ready-to-wear, I noticed almost no one was working with yak wool, and in the U.S. most shoppers have barely heard of it. TAOHE is the brand I built to fill that gap.",
 			"Luxury cashmere tends to speak in thin, delicate serifs. TAOHE goes the other way: heavy letterforms that carry the warmth and weight of yak wool, rising and falling like the Tibetan mountains.",
-			"My first logo sketches mapped Tibet itself, but they started to look like outdoor gear. This is a family business, so the name had to be ours. “Tao” (陶) is my family name; “He” (和) means togetherness, and the rising stroke in the logo is the second tone you hear when you say it in Mandarin.",
 		],
 		credits: 'Photography Credits: Kin Codel, Hazel Tao. Creative Director: Zaul Ocana',
 	},

@@ -504,7 +504,7 @@
 					<div class="prose"><div class="label">${T('About the project')}</div>${p.text.map((t) => `<p>${t}</p>`).join('')}</div>
 				</div>
 				<dl class="info">
-					<div><dt>${T('Deliverables')}</dt><dd>${p.tags.map((t, i) => p.sections ? `<span class="dl-tag" data-i="${i}">${esc(t)}</span>` : esc(t)).join('<br>')}</dd></div>
+					<div><dd>${p.tags.map((t, i) => p.sections ? `<span class="dl-tag" data-i="${i}">${esc(t)}</span>` : esc(t)).join('<br>')}</dd></div>
 					${p.format ? `<div><dt>${T('Format')}</dt><dd>${p.format}</dd></div>` : ''}
 					${creditsHTML(p.credits)}
 				</dl>
