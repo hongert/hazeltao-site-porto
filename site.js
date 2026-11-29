@@ -663,37 +663,36 @@
 	if (page === 'about') {
 		if (lang === 'zh') document.querySelectorAll('[data-zh]').forEach((el) => (el.innerHTML = el.dataset.zh));
 		content.insertAdjacentHTML('afterbegin', mobileTop());
-		// 名字：HONGER ⇄ (HAZEL)，每个字母是一个方块，依次翻转（字母 → 实心方块 → 新字母）
+		// 名字：HONGER ⇄ (HAZEL)，像立方体一样从一个面翻到下一个面（TAO 不动）
 		const sw = $('.nm-swap');
 		if (sw && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			const words = [...sw.children].map((w) => w.textContent.toUpperCase());
-			const N = Math.max(...words.map((w) => w.length));
+			const words = [...sw.children].map((w) => w.textContent);
 			sw.innerHTML = '';
-			sw.classList.add('flip');
-			const slots = [];
-			for (let i = 0; i < N; i++) {
-				const c = document.createElement('span');
-				c.className = 'nm-c';
-				c.textContent = words[0][i] || '\u00a0';
-				sw.appendChild(c);
-				slots.push(c);
-			}
-			let k = 0;
-			const T = 110, E = { duration: T, fill: 'forwards' };
-			const turn = (el, from, to, easing) => el.animate([{ transform: `rotateX(${from}deg)` }, { transform: `rotateX(${to}deg)` }], { ...E, easing }).finished;
-			const flip = async (el, ch) => {
-				await turn(el, 0, 90, 'ease-in');
-				el.classList.add('blk');
-				await turn(el, -90, 0, 'ease-out');
-				await new Promise((r) => setTimeout(r, 70));
-				await turn(el, 0, 90, 'ease-in');
-				el.classList.remove('blk');
-				el.textContent = ch;
-				await turn(el, -90, 0, 'ease-out');
+			sw.classList.add('cube');
+			const box = document.createElement('span');
+			box.className = 'nm-box';
+			sw.appendChild(box);
+			const faces = [0, 1, 2, 3].map((i) => {
+				const f = document.createElement('span');
+				f.className = 'nm-face';
+				f.textContent = words[i % words.length];
+				box.appendChild(f);
+				return f;
+			});
+			// 宽度固定为较长的词；面的位置按行高算
+			const layout = () => {
+				sw.style.width = Math.max(...faces.map((f) => f.scrollWidth)) + 'px';
+				const h = sw.getBoundingClientRect().height || parseFloat(getComputedStyle(sw).lineHeight);
+				faces.forEach((f, i) => (f.style.transform = `rotateX(${-90 * i}deg) translateZ(${h / 2}px)`));
+				box.style.transformOrigin = `50% 50% 0`;
 			};
+			layout();
+			if (document.fonts) document.fonts.ready.then(layout);
+			addEventListener('resize', layout);
+			let step = 0;
 			setInterval(() => {
-				k = (k + 1) % words.length;
-				slots.forEach((el, i) => setTimeout(() => flip(el, words[k][i] || '\u00a0'), i * 55));
+				step += 1;
+				box.style.transform = `rotateX(${90 * step}deg)`;
 			}, 2600);
 		}
 	}
