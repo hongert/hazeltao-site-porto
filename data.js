@@ -127,9 +127,9 @@ window.PROJECTS = [
 			] },
 		],
 		text: [
-			"My family dyes wool in Puyuan, China’s sweater town. As we expanded into making our own ready-to-wear, I noticed almost no one was working with yak wool—and in the U.S., most shoppers know cashmere but have barely heard of yak. TAOHE is the brand I built to fill that gap.",
-			"I wanted to show that a traditional material can be pure and unadorned and still read as luxury. Researching competitors, I found that luxury cashmere tends to speak in thin, italic, delicate serifs. TAOHE goes the other way: heavy letterforms that carry the warmth and weight of yak wool, and type that rises and falls like the Tibetan mountains.",
-			"My first logo sketches mapped Tibet itself, with abstract mountains and even coordinates, but they started to look like an outdoor gear brand. This is a family business, so the name had to be ours. “Tao” (陶) is my family name; “He” (和) means togetherness, and the rising stroke in the logo is the second tone you hear when you say it in Mandarin.",
+			"My family dyes wool in Puyuan, China’s sweater town. When we started making our own ready-to-wear, I noticed almost no one was working with yak wool, and in the U.S. most shoppers have barely heard of it. TAOHE is the brand I built to fill that gap.",
+			"Luxury cashmere tends to speak in thin, delicate serifs. TAOHE goes the other way: heavy letterforms that carry the warmth and weight of yak wool, rising and falling like the Tibetan mountains.",
+			"My first logo sketches mapped Tibet itself, but they started to look like outdoor gear. This is a family business, so the name had to be ours. “Tao” (陶) is my family name; “He” (和) means togetherness, and the rising stroke in the logo is the second tone you hear when you say it in Mandarin.",
 		],
 		credits: 'Photography Credits: Kin Codel, Hazel Tao. Creative Director: Zaul Ocana',
 	},
@@ -170,9 +170,9 @@ window.PROJECTS = [
 			] },
 		],
 		text: [
-			"Years ago, I painted a still life of flowers and fruit, and I started with the hydrangea, because it would wilt first. The finished canvas showed everything at its best, but each object was caught at a different moment and stitched together. That is what draws me to still life: it looks frozen, yet time was passing the whole time it was painted. Held Still: When Time Becomes Visible gathers eight artists working in the genre, from Rachel Ruysch in the 17th century to Lucas Blalock today.",
-			"The identity is built on the frame as a consistent super symbol. It always appears as a pair of diagonal corners that mimic the edges of a canvas and hold each work. The super symbol scales up across posters, banners, tickets and merchandise.",
-			"The exhibition catalog is a long, narrow book of more than 200 pages, a push back against the big square gallery book. My first layouts set the text in static blocks; feedback pushed me to arrange it more organically, the way objects sit in a still life.",
+			"Years ago, I painted a still life and started with the hydrangea, because it would wilt first. The finished canvas showed everything at its best, but each object was caught at a different moment. That is what draws me to still life: it looks frozen, yet time passed the whole time it was painted. Held Still: When Time Becomes Visible gathers eight artists, from Rachel Ruysch in the 17th century to Lucas Blalock today.",
+			"The identity is built on the frame: a pair of diagonal corners, like the edges of a canvas, that hold each work across posters, banners, tickets, and merchandise.",
+			"The catalog is a long, narrow book of more than 200 pages, a push back against the big square gallery book. My first layouts set the text in static blocks; feedback pushed me to arrange it the way objects sit in a still life.",
 		],
 	},
 	{
@@ -201,9 +201,9 @@ window.PROJECTS = [
 			] },
 		],
 		text: [
-			"Watching JR’s documentary Paper and Glue, I realized that designers have a kind of superpower: we don’t need to be present for our work to affect people. JR’s paper portraits, pasted onto prison walls, changed how inmates saw the world outside their cells. I wanted my work to do something similar for people who pass things every day without really seeing them. That is where Edge of Visibility began.",
-			"I built the project around Biomorphism, a movement grounded in organic forms from nature, like shells, cells, and the way living things grow. Type became the image: letters stretch and compress like growing forms, and the O’s in BIOMORPHISM turn into a shell and a sea urchin.",
-			"The brief limited me to black, white, and one other color, which felt restrictive at first. I went back and forth between brown and yellow for a long time before choosing yellow: lively, untraditional, and full of life. The system travels across gallery walls, LED screens, and billboards, asking people to slow down, read, and rethink what they have missed.",
+			"Watching JR’s documentary Paper and Glue, I realized designers have a kind of superpower: we don’t need to be present for our work to affect people. JR’s portraits, pasted onto prison walls, changed how inmates saw the world outside. I wanted to do something similar for people who pass things every day without really seeing them.",
+			"The project is built around Biomorphism, a movement grounded in organic forms like shells and cells. Type became the image: letters stretch and compress like growing forms, and the O’s in BIOMORPHISM turn into a shell and a sea urchin.",
+			"The brief allowed black, white, and one other color. I went back and forth between brown and yellow before choosing yellow: lively and untraditional. The system runs across gallery walls, LED screens, and billboards, asking people to slow down and notice what they have missed.",
 		],
 	},
 	{
@@ -286,9 +286,9 @@ window.PROJECTS = [
 			] },
 		],
 		text: [
-			"My father loves tea, but whenever he visits me in the U.S., the only place he can enjoy it is my living room. There is a coffee shop on every corner, yet almost nowhere to sit down and taste tea properly. Serenseek is the teahouse I wish he had.",
-			"The name joins serene and seek. Its Chinese name, 寻真, means “seeking truth”: finding your true self, and a promise that the tea itself is genuine. The color palette comes straight from the leaves: white tea, green tea, black tea.",
-			"I imagined Serenseek in New York City, for people in their late twenties to forties who grab coffee on the go and could reach for tea the same way. I debated how traditional the identity should feel, then chose abstract gradient shapes over classic tea motifs, so the brand reads as contemporary while staying calm. In a city as chaotic as New York, it is a place to slow down and rest.",
+			"My father loves tea, but whenever he visits me in the U.S., the only place he can enjoy it is my living room. There is a coffee shop on every corner and almost nowhere to sit down with tea. Serenseek is the teahouse I wish he had.",
+			"The name joins serene and seek. Its Chinese name, 寻真, means “seeking truth”: finding your true self, and a promise that the tea is genuine. The palette comes straight from the leaves: white, green, and black tea.",
+			"I set Serenseek in New York, for people who grab coffee on the go and could reach for tea the same way. Instead of classic tea motifs, I chose abstract gradient shapes, so the brand feels contemporary but calm: a place to slow down in a chaotic city.",
 		],
 	},
 	{
@@ -318,9 +318,9 @@ window.PROJECTS = [
 		thumb: 'Huaying_calendar_unfolded.png',
 		media: ['Huaying_main.png', 'FINALp2-03.png', 'FINALp2-04.png'],
 		text: [
-			"A red-and-green paper calendar hung on my grandmother’s kitchen wall. She tore off a page every day but never threw it away: she folded each one into a little box that we used as bone dishes at dinner. Huaying always said she wanted to teach me every one of her best dishes, but we never had the chance to. <i>Huaying’s Recipe</i> turns that calendar into the recipes she meant to pass down.",
-			"Each month holds one of her signature dishes, ordered by season and festival. When the weather turns cold, she starts making drunken chicken, which has to rest at room temperature and would spoil in the heat.",
-			"I chose Risograph before I started designing. Simple, abstract shapes and warm ink colors bring back her kitchen and the red apron she always wore. The calendar unfolds like an accordion into one long strip, so she can hang it on her wall just like her old one.",
+			"A red-and-green paper calendar hung on my grandmother’s kitchen wall. She tore off a page every day and folded each one into a little box we used as bone dishes at dinner. Huaying always said she wanted to teach me all her best dishes, but we never had the chance. <i>Huaying’s Recipe</i> turns that calendar into the recipes she meant to pass down.",
+			"Each month holds one of her signature dishes, ordered by season and festival. Drunken chicken only comes once the weather turns cold, because it rests at room temperature and would spoil in the heat.",
+			"I chose Risograph before I started designing; its warm inks bring back her kitchen and the red apron she always wore. The calendar unfolds like an accordion into one long strip, so it can hang on the wall just like her old one.",
 		],
 	},
 	{
@@ -352,9 +352,9 @@ window.PROJECTS = [
 			['1771977244038-086e7f39-f791-4595-a5f4-bbad5819a0a6_11.jpg', '1771977244038-086e7f39-f791-4595-a5f4-bbad5819a0a6_12.jpg'],
 		],
 		text: [
-			"“My mom told me I was born to applaud.” That first line of a speech by Nirvana’s drummer, Dave Grohl, pulled me in right away. I had never followed Nirvana, and grunge was about as far from my usual taste as music could get, which made it the right challenge. The speech tells how the band came together and found its own voice, and the booklet takes its title from that.",
-			"My one rule was no rules, no limitations. I studied David Carson, who showed that design doesn’t have to be clean or neat: it can be loud and break the grid. Type is cut up, collaged and layered to carry the grit of grunge.",
-			"I kept the palette mostly to black and red, with a touch of blue. These are loud colors, and the limit gave me more freedom with images and type. Each page is square, so holding the booklet feels like holding a vinyl record.",
+			"“My mom told me I was born to applaud.” That first line of a speech by Nirvana’s drummer, Dave Grohl, pulled me in right away. Grunge was about as far from my taste as music gets, which made it the right challenge. The speech tells how the band found its own voice, and the booklet takes its title from that.",
+			"My one rule was no rules. David Carson showed that design can be loud and break the grid, so I cut up, collaged, and layered the type to carry the grit of grunge.",
+			"The palette stays mostly black and red, with a touch of blue; the limit gave me more freedom with images and type. Each page is square, so holding the booklet feels like holding a vinyl record.",
 		],
 	},
 	{
