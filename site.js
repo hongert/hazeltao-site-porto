@@ -423,7 +423,10 @@
 		}
 		const p = P[i];
 		const next = P[(i + 1) % P.length];
-		document.title = p.title + ' — ' + S.name;
+		// process.html：同一个项目的“幕后过程”页面（See process / Close process）
+		const PROC = document.body.dataset.mode === 'process';
+		const stages = p.process || [];
+		document.title = p.title + (PROC ? ' — Process' : '') + ' — ' + S.name;
 
 		const media = (m, half) =>
 			`<div class="media zoomable${isVideo(m) && !half ? ' video' : ''}" data-i="${p.media.indexOf(m)}"${half ? ` style="aspect-ratio:${half.toFixed(3)}"` : ''}>${mediaTag(m, false)}</div>`;
@@ -503,17 +506,36 @@
 					<div class="p-title"><h1>${nw(p.title)}</h1><p>${nw(p.subtitle)}</p></div>
 					<div class="prose"><div class="label">${T('About the project')}</div>${p.text.map((t) => `<p>${t}</p>`).join('')}</div>
 				</div>
-				<dl class="info">
+				${PROC ? `<dl class="info proc-index"><div><dd>${stages.map((st, k) => `<a class="proc-link" href="#proc-${k}"><span class="muted">${esc(st.n || String(k + 1).padStart(2, '0'))}</span> ${esc(st.title || '')}</a>`).join('<br>')}</dd></div></dl>` : ''}
+				<dl class="info"${PROC ? ' hidden' : ''}>
 					<div><dd>${p.sections ? [`<span class="dl-tag" data-i="hero">${esc(T('Brand Concept'))}</span>`].concat(p.tags.map((t, i) => p.sections.some((s) => s.tag === (p.en || p).tags[i]) ? `<span class="dl-tag" data-i="${i}">${esc(t)}</span>` : '').filter(Boolean)).join('<br>') : p.tags.map(esc).join('<br>')}</dd></div>
 					${p.format ? `<div><dt>${T('Format')}</dt><dd>${p.format}</dd></div>` : ''}
 					${creditsHTML(p.credits)}
 				</dl>
+				<a class="see-process" href="${PROC ? link(p) : 'process.html?p=' + encodeURIComponent(p.slug)}"><span>${PROC ? T('Close process') : T('See process')}</span><span class="sp-sign">${PROC ? '−' : '+'}</span></a>
 				<a class="next" href="${link(next)}"><span><span class="muted">${T('Next project')}</span><br><span class="nt">${esc(next.title)}</span></span>${'<span class="pill round">' + icons.arrow + '</span>'}</a>
 			</div>`;
 		const sideSlot = $('.side .side-nav-list');
 		if (sideSlot) {
 			sideSlot.className = 'side-project';
 			sideSlot.innerHTML = textHTML;
+		}
+		if (PROC) {
+			// 过程页：编号小标题 + 文字 + 图片（同一排的图等高、按原比例分配宽度）
+			const pm = (m) => `<div class="media proc-media"${SIZES[m] ? ` style="aspect-ratio:${ratio(m).toFixed(3)}"` : ''}>${mediaTag(m, false)}</div>`;
+			const prow = (r) => (Array.isArray(r) && r.length > 1
+				? `<div class="jrow">${r.map((m) => `<div style="flex:${ratio(m).toFixed(3)}">${pm(m)}</div>`).join('')}</div>`
+				: pm(Array.isArray(r) ? r[0] : r));
+			const body = stages.length
+				? stages.map((st, k) => `<section class="proc-sec" id="proc-${k}">
+					<h3 class="proc-h"><span class="proc-n">${esc(st.n || String(k + 1).padStart(2, '0'))}</span>${esc(st.title || '')}</h3>
+					${(st.text || []).map((t) => `<div class="card prose proc-text"><p>${t}</p></div>`).join('')}
+					${(st.rows || []).map(prow).join('')}
+				</section>`).join('')
+				: `<div class="card prose proc-empty"><div class="label">${T('Behind the scenes')}</div><p>${T('Process coming soon.')}</p></div>`;
+			content.innerHTML = `${mobileTop()}<div class="p-text-mobile">${textHTML}</div>${body}`;
+			watchVideos(content);
+			return;
 		}
 		content.innerHTML = `
 			${mobileTop()}

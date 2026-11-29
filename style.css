@@ -1453,3 +1453,16 @@ body[data-page="about"] .about-head { width: auto; }
 body[data-page="about"] .about-pair .about-body { max-width: none; margin: 0 !important; }
 @media (max-width: 1000px) { body[data-page="about"] .content > .about-top { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .about-pair { grid-template-columns: 1fr; } }
+
+/* ===== 项目页左栏：See process + / Close process −（幕后过程页 process.html） ===== */
+.see-process { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 6px; border-top: 1px solid var(--card-hover); color: var(--text); text-decoration: none; font-size: 15px; text-transform: uppercase; letter-spacing: 0.02em; }
+.see-process:hover { color: var(--muted); }
+.see-process .sp-sign { font-size: 18px; line-height: 1; }
+.p-text-mobile .see-process { padding: 16px; }
+.proc-index .proc-link { color: var(--muted); text-decoration: none; line-height: 1.9; }
+.proc-index .proc-link:hover { color: var(--text); }
+.proc-sec { display: flex; flex-direction: column; gap: var(--gap); scroll-margin-top: var(--gap); }
+.proc-h { margin: 0; padding: 18px 18px 6px; font-family: var(--font-logo); font-size: 22px; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; }
+.proc-n { color: var(--muted); margin-right: 0.5em; }
+.proc-media { border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.proc-media img, .proc-media video { display: block; width: 100%; height: 100%; object-fit: cover; }

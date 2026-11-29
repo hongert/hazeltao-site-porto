@@ -22,6 +22,14 @@ window.SITE = {
 	about: '',
 };
 
+// ===== 幕后过程（process.html，项目页左栏的 “See process +”）=====
+// 在某个项目里加 process，例如：
+//   process: [
+//     { n: '01', title: 'Research', text: ['一段说明文字'], rows: [['sketch_1.jpg', 'sketch_2.jpg'], ['moodboard.jpg']] },
+//     { n: '02', title: 'Concept', text: [], rows: [['logo_iterations.jpg']] },
+//   ],
+// 图片放在 images/ 文件夹（视频 .mp4 放 videos/）。同一个 [] 里的图并排，等高。
+// 没有写 process 的项目，过程页会显示 “Process coming soon.”
 window.PROJECTS = [
 	{
 		slug: 'arboretum',
