@@ -19,7 +19,7 @@
 		// 记住访客选的语言（EN / CN）
 		try { if (localStorage.getItem('lang') === 'zh') document.documentElement.lang = 'zh-Hans'; } catch (e) {}
 	</script>
-	<link rel="stylesheet" href="style.css?v=202611290657">
+	<link rel="stylesheet" href="style.css?v=202611290705">
 	<script>
 		// 黑/白背景跟着访客本地时间：晚上 7 点到凌晨 5 点是黑色，其余时间白色
 		// 手动点开关只在当前这一段时间内有效，到下一个 7 点 / 5 点就恢复自动
@@ -45,6 +45,7 @@
 	</script>
 </head>
 <body data-page="about">
+<script>try{var ph=new URLSearchParams(location.search).get("ph");if(ph)document.body.dataset.ph=ph;}catch(e){}</script>
 
 <!-- ===== 简历：直接改下面的文字 ===== -->
 <main class="content">
@@ -55,6 +56,7 @@
 		<div class="about-name about-title">Hazel Tao</div>
 		<h1 class="about-title" data-zh="平面设计师">Graphic Designer</h1>
 		<p class="lead" data-zh="“那是咖啡吗？”&lt;br&gt;“不是，其实是可乐。”">“Is that coffee?”<br>“Nope, it’s actually Coke.”</p>
+		<figure class="about-photo"><img src="images/about/hazel-portrait.jpg" alt="Hazel Tao" width="1200" height="1600" loading="eager"></figure>
 	</div>
 	<div class="about-body">
 		<p data-zh="我喜欢第一口时气泡在舌尖炸开的感觉。平面设计给我同样的冲击，只是通过眼睛。">I love the burst of bubbles on my tongue with my first sip. Graphic design gives me that same jolt, only through my eyes.</p>
@@ -108,9 +110,9 @@
 
 </main>
 
-<script src="data.js?v=202611290657"></script>
-<script src="data.zh.js?v=202611290657"></script>
-<script src="sizes.js?v=202611290657"></script>
-<script src="site.js?v=202611290657"></script>
+<script src="data.js?v=202611290705"></script>
+<script src="data.zh.js?v=202611290705"></script>
+<script src="sizes.js?v=202611290705"></script>
+<script src="site.js?v=202611290705"></script>
 </body>
 </html>

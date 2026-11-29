@@ -1430,3 +1430,14 @@ a:hover > .ic .d, a:focus-visible > .ic .d { fill: var(--knock, var(--bg)); }
 /* Tools：用 · 分隔 */
 .dot-list .sep { display: inline-block; margin: 0 .7em; color: var(--muted); }
 .dot-list .nw { white-space: nowrap; }
+
+/* ===== About：个人照片（在引言下面，靠左） ===== */
+.about-photo { margin: 22px 0 0; overflow: hidden; border-radius: calc(var(--radius) - 2px); width: 58%; }
+.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 30%; }
+/* 预览选项：?ph=a 整栏宽 3:4｜b 窄 58%（默认）｜c 整栏宽横幅 4:3｜d 小方图 */
+body[data-ph="a"] .about-photo { width: 100%; }
+body[data-ph="c"] .about-photo { width: 100%; }
+body[data-ph="c"] .about-photo img { aspect-ratio: 4 / 3; object-position: 55% 32%; }
+body[data-ph="d"] .about-photo { width: 34%; }
+body[data-ph="d"] .about-photo img { aspect-ratio: 1 / 1; object-position: 52% 30%; }
+@media (max-width: 1000px) { .about-photo { width: 60%; } }
