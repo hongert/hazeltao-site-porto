@@ -1466,3 +1466,5 @@ body[data-page="about"] .about-pair .about-body { max-width: none; margin: 0 !im
 .proc-n { color: var(--muted); margin-right: 0.5em; }
 .proc-media { border-radius: var(--radius); overflow: hidden; background: var(--card); }
 .proc-media img, .proc-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.info[hidden] { display: none !important; }
+.proc-index:has(dd:empty) { display: none; }
