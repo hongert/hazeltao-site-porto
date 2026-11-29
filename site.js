@@ -204,7 +204,7 @@
 					${item(zh ? '作品' : 'Work', ALT + 'all.html', '→', false)}
 					${item('Playground', 'playground.html', '→', false)}
 					<button class="side-drop" aria-expanded="false"><span>${zh ? '联系' : 'Contact'}</span><span>↓</span></button>
-					<div class="side-drop-body"><a href="mailto:${S.email}">${esc(S.email)}</a><a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></div>
+					<div class="side-drop-body"><a href="mailto:${S.email}" title="${esc(S.email)}">${zh ? '打个招呼' : 'Say Hi'}</a><a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></div>
 				</nav>`;
 		}
 		const drop = $('.side-drop', side);
