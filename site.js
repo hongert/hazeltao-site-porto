@@ -49,7 +49,7 @@
 	const M_BREAKS = { 'sweetness-in-four-seasons': ['Sweetness in', 'Four Seasons'], 'serenseek': ['‘Serenseek’', '寻真'], 'wuzhen-theater-festival': ['Wuzhen Theater', 'Festival'] };
 	const homeTitle = (p) => { const b = M_BREAKS[p.slug]; if (b && b.join(' ') === String(p.title).trim()) return b.map((x) => '<span class="nw">' + esc(x) + '</span>').join(' <br class="m-br">'); return nw(p.title); };
 	// 交付项：每一项不拆开；最后一项是单个词时，和前一项绑在一起
-	const nwTags = (tags) => { const t = tags.map(esc); if (t.length > 1 && !/\s/.test(t[t.length - 1])) { const last = t.pop(); t[t.length - 1] = t[t.length - 1] + ', ' + last; } return t.map((x) => '<span class="nw">' + x + '</span>').join(', '); };
+	const nwTags = (tags) => tags.map((x) => '<span class="nw">' + esc(x) + ',</span>').join(' ').replace(/,<\/span>$/, '</span>');
 	const store = {
 		get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
 		set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
