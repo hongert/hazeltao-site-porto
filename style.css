@@ -1438,3 +1438,6 @@ body[data-page="about"] .cv p.lead { font-size: 14px; }
 .about-photo { margin: 22px 0 0; overflow: hidden; border-radius: calc(var(--radius) - 2px); width: 0; min-width: 100%; } /* width:0 让照片不撑宽标题区，min-width 再拉到和标题一样宽 */
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 30%; }
 @media (max-width: 760px) { body[data-page="about"] .about-title { font-size: 28px; } }
+
+/* About me 右边正文：行距收紧 */
+body[data-page="about"] .about-body p { line-height: 1.45; }
