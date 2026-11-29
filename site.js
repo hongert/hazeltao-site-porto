@@ -663,19 +663,37 @@
 	if (page === 'about') {
 		if (lang === 'zh') document.querySelectorAll('[data-zh]').forEach((el) => (el.innerHTML = el.dataset.zh));
 		content.insertAdjacentHTML('afterbegin', mobileTop());
-		// 名字：HONGER 和 (HAZEL) 轮流淡入淡出（参考 2x4.org 顶部）
+		// 名字：HONGER ⇄ (HAZEL)，每个字母是一个方块，依次翻转（字母 → 实心方块 → 新字母）
 		const sw = $('.nm-swap');
 		if (sw && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			const ws = [...sw.children];
+			const words = [...sw.children].map((w) => w.textContent.toUpperCase());
+			const N = Math.max(...words.map((w) => w.length));
+			sw.innerHTML = '';
+			sw.classList.add('flip');
+			const slots = [];
+			for (let i = 0; i < N; i++) {
+				const c = document.createElement('span');
+				c.className = 'nm-c';
+				c.textContent = words[0][i] || '\u00a0';
+				sw.appendChild(c);
+				slots.push(c);
+			}
 			let k = 0;
-			// 宽度固定为较长的那个词，TAO 不动
-			const fit = () => (sw.style.width = Math.max(...ws.map((w) => w.scrollWidth)) + 'px');
-			fit();
-			if (document.fonts) document.fonts.ready.then(fit);
+			const T = 110, E = { duration: T, fill: 'forwards' };
+			const turn = (el, from, to, easing) => el.animate([{ transform: `rotateX(${from}deg)` }, { transform: `rotateX(${to}deg)` }], { ...E, easing }).finished;
+			const flip = async (el, ch) => {
+				await turn(el, 0, 90, 'ease-in');
+				el.classList.add('blk');
+				await turn(el, -90, 0, 'ease-out');
+				await new Promise((r) => setTimeout(r, 70));
+				await turn(el, 0, 90, 'ease-in');
+				el.classList.remove('blk');
+				el.textContent = ch;
+				await turn(el, -90, 0, 'ease-out');
+			};
 			setInterval(() => {
-				ws[k].classList.remove('on');
-				k = (k + 1) % ws.length;
-				ws[k].classList.add('on');
+				k = (k + 1) % words.length;
+				slots.forEach((el, i) => setTimeout(() => flip(el, words[k][i] || '\u00a0'), i * 55));
 			}, 2600);
 		}
 	}

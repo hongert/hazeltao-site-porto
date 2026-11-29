@@ -1405,3 +1405,8 @@ body[data-page="about"] .about-body { max-width: none; }
 /* 首页大图：只留项目名，往下贴近底边；不显示交付内容（避免和右下角版权抢视线） */
 .hero-cap { padding: 60px 18px 10px; }
 .hero-cap .hc-d { display: none; }
+
+/* About 名字：方块翻转 */
+.nm-swap.flip { perspective: 600px; }
+.nm-swap.flip .nm-c { position: static; opacity: 1; display: inline-block; width: 1ch; text-align: center; transform-origin: 50% 55%; backface-visibility: hidden; }
+.nm-swap.flip .nm-c.blk { color: transparent; background: currentColor; background-clip: content-box; box-shadow: inset 0 0 0 100px var(--text); }
