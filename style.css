@@ -1442,3 +1442,14 @@ body[data-page="about"] .cv p.lead { font-size: 14px; }
 /* About me 右边正文：每行字数控制在 65 个字符左右，避免一行太长 */
 body[data-page="about"] .about-body { max-width: 50%; margin-left: auto; } /* 宽度 = 下面右栏卡片的一半 */
 @media (max-width: 1000px) { body[data-page="about"] .about-body { max-width: 36em; margin-left: 0; } }
+
+/* ===== About 顶部一行：左边 About me（标题 + 照片和正文并排），右边 Education ===== */
+body[data-page="about"] .content > .about-top { column-span: all; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+body[data-page="about"] .about-top > .card { margin: 0; }
+body[data-page="about"] .about-me { display: block; }
+body[data-page="about"] .about-head { width: auto; }
+.about-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 22px; align-items: start; }
+.about-pair .about-photo { margin: 0; width: 100%; min-width: 0; }
+body[data-page="about"] .about-pair .about-body { max-width: none; margin: 0 !important; }
+@media (max-width: 1000px) { body[data-page="about"] .content > .about-top { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .about-pair { grid-template-columns: 1fr; } }

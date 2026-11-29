@@ -90,7 +90,8 @@ window.PROJECTS = [
 		thumb: 'Taohe_logo_motion_frame.jpg',
 		media: [
 			'Taohe_logo_motion_FIN.mp4',
-			'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
+			'Taohe_field_0079.mp4', 'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
+			'Taohe_field_C9054.mp4', 'Taohe_field_C9025.mp4', 'Taohe_field_C9044.mp4', 'Taohe_field_C8986.mp4', 'Taohe_field_C8984.mp4',
 			'Taohe_mobile_site_v3.mp4', 'Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg', 'Taohe_product_web-copy.jpg',
 			'Taohe_Stationary_Mockup.jpg', 'Taohe_pencil_mockup.jpg', 'Taohe_File_envelope.jpg', 'Taohe_PostCard_Mockup.jpg',
 			'Taohe_package.jpg', 'Taohe_tape_mockup.jpg', 'taohe_boxes.jpg',
@@ -99,10 +100,15 @@ window.PROJECTS = [
 		],
 		// 按交付内容分组；顶部的 logo 动态属于品牌设计
 		sections: [
-			// 实地调研：在青藏高原用无人机拍的牦牛和羊群
+			// 实地调研：青藏高原的牧场和牦牛、羊群（无人机），以及羊毛加工
 			{ tag: 'Field Research', rows: [
+				['Taohe_field_0079.mp4'],
 				['Taohe_field_0021.mp4'],
 				['Taohe_field_0086.mp4'],
+				// 羊毛加工：手、梳毛机、原毛（Sony S-Log3 已还原成正常色彩）
+				['Taohe_field_C9054.mp4', 'Taohe_field_C9025.mp4'],
+				['Taohe_field_C9044.mp4'],
+				['Taohe_field_C8986.mp4', 'Taohe_field_C8984.mp4'],
 			] },
 			{ tag: 'Digital Design', rows: [
 				['Taohe_mobile_site_v3.mp4'],
