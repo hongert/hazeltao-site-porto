@@ -91,7 +91,7 @@ window.PROJECTS = [
 		media: [
 			'Taohe_logo_motion_FIN.mp4',
 			'Taohe_field_0079.mp4', 'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
-			'Taohe_field_C9054b.mp4', 'Taohe_field_C9025b.mp4', 'Taohe_field_C9044b.mp4', 'Taohe_field_C8984.mp4',
+			'Taohe_field_C9054c.mp4', 'Taohe_field_C9025b.mp4', 'Taohe_field_C9044b.mp4', 'Taohe_field_C8984.mp4',
 			'Taohe_mobile_site_v3.mp4', 'Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg', 'Taohe_product_web-copy.jpg',
 			'Taohe_Stationary_Mockup.jpg', 'Taohe_pencil_mockup.jpg', 'Taohe_File_envelope.jpg', 'Taohe_PostCard_Mockup.jpg',
 			'Taohe_package.jpg', 'Taohe_tape_mockup.jpg', 'taohe_boxes.jpg',
@@ -106,7 +106,7 @@ window.PROJECTS = [
 				['Taohe_field_0021.mp4'],
 				['Taohe_field_0086.mp4'],
 				// 羊毛加工：手、梳毛机、原毛（Sony S-Log3 已还原成正常色彩）
-				['Taohe_field_C9054b.mp4', 'Taohe_field_C9025b.mp4'],
+				['Taohe_field_C9054c.mp4', 'Taohe_field_C9025b.mp4'],
 				['Taohe_field_C9044b.mp4'],
 				['Taohe_field_C8984.mp4'],
 			] },

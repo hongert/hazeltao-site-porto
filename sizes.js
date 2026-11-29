@@ -1,7 +1,7 @@
 // 图片尺寸（宽/高），用于网格排版。新加图片可以不写，会按横图处理
 window.SIZES = {
 	'Taohe_field_0079.mp4': [1920, 1080],
-	'Taohe_field_C9054b.mp4': [1920, 1080],
+	'Taohe_field_C9054c.mp4': [1920, 1080],
 	'Taohe_field_C9025b.mp4': [1920, 1080],
 	'Taohe_field_C9044b.mp4': [1920, 1080],
 	'Taohe_field_C9054.mp4': [1920, 1080],
