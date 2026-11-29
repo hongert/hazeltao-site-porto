@@ -663,37 +663,5 @@
 	if (page === 'about') {
 		if (lang === 'zh') document.querySelectorAll('[data-zh]').forEach((el) => (el.innerHTML = el.dataset.zh));
 		content.insertAdjacentHTML('afterbegin', mobileTop());
-		// 名字：HONGER ⇄ (HAZEL)，像立方体一样从一个面翻到下一个面（TAO 不动）
-		const sw = $('.nm-swap');
-		if (sw && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			const words = [...sw.children].map((w) => w.textContent);
-			sw.innerHTML = '';
-			sw.classList.add('cube');
-			const box = document.createElement('span');
-			box.className = 'nm-box';
-			sw.appendChild(box);
-			const faces = [0, 1, 2, 3].map((i) => {
-				const f = document.createElement('span');
-				f.className = 'nm-face';
-				f.textContent = words[i % words.length];
-				box.appendChild(f);
-				return f;
-			});
-			// 宽度固定为较长的词；面的位置按行高算
-			const layout = () => {
-				sw.style.width = Math.max(...faces.map((f) => f.scrollWidth)) + 'px';
-				const h = sw.getBoundingClientRect().height || parseFloat(getComputedStyle(sw).lineHeight);
-				faces.forEach((f, i) => (f.style.transform = `rotateX(${-90 * i}deg) translateZ(${h / 2}px)`));
-				box.style.transformOrigin = `50% 50% 0`;
-			};
-			layout();
-			if (document.fonts) document.fonts.ready.then(layout);
-			addEventListener('resize', layout);
-			let step = 0;
-			setInterval(() => {
-				step += 1;
-				box.style.transform = `rotateX(${90 * step}deg)`;
-			}, 2600);
-		}
 	}
 })();
