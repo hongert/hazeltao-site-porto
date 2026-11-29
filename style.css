@@ -1408,5 +1408,5 @@ body[data-page="about"] .about-body { max-width: none; }
 
 /* About 名字：立方体翻面 */
 .nm-swap.cube { perspective: 800px; height: 1em; line-height: 1em; overflow: visible; }
-.nm-swap.cube .nm-box { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.7,0,.2,1); }
+.nm-swap.cube > .nm-box { position: relative; opacity: 1; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.7,0,.2,1); }
 .nm-swap.cube .nm-face { position: absolute; left: 0; top: 0; height: 100%; opacity: 1; white-space: nowrap; backface-visibility: hidden; }
