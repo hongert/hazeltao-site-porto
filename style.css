@@ -1440,4 +1440,5 @@ body[data-page="about"] .cv p.lead { font-size: 14px; }
 @media (max-width: 760px) { body[data-page="about"] .about-title { font-size: 28px; } }
 
 /* About me 右边正文：每行字数控制在 65 个字符左右，避免一行太长 */
-body[data-page="about"] .about-body { max-width: 36em; }
+body[data-page="about"] .about-body { max-width: 50%; } /* 宽度 = 下面右栏卡片的一半 */
+@media (max-width: 1000px) { body[data-page="about"] .about-body { max-width: 36em; } }
