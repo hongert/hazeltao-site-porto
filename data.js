@@ -6,6 +6,7 @@
 window.SITE = {
 	name: 'Hazel Tao',
 	fullName: 'Hazel Tao',
+	logoName: 'Honger (Hazel) Tao',
 	email: 'heizedesign@gmail.com',
 	instagram: 'sol.studioooo',
 	now: [

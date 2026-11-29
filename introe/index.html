@@ -32,7 +32,7 @@
 		// 记住访客选的语言（EN / CN）
 		try { if (localStorage.getItem('lang') === 'zh') document.documentElement.lang = 'zh-Hans'; } catch (e) {}
 	</script>
-	<link rel="stylesheet" href="style.css?v=202611152220">
+	<link rel="stylesheet" href="style.css?v=202611290528">
 	<script>
 		// 黑/白背景跟着访客本地时间：晚上 7 点到凌晨 5 点是黑色，其余时间白色
 		// 手动点开关只在当前这一段时间内有效，到下一个 7 点 / 5 点就恢复自动
@@ -61,10 +61,10 @@
 
 <main class="content"></main>
 
-<script src="data.js?v=202611152220"></script>
-<script src="data.zh.js?v=202611152220"></script>
-<script src="sizes.js?v=202611152220"></script>
-<script src="site.js?v=202611152220"></script>
+<script src="data.js?v=202611290528"></script>
+<script src="data.zh.js?v=202611290528"></script>
+<script src="sizes.js?v=202611290528"></script>
+<script src="site.js?v=202611290528"></script>
 
 <!-- 开场幕布（方案 E：冰可乐气泡往上冒，再从中间圆形扩开）预览 -->
 <style>
@@ -90,7 +90,7 @@
 .intro-replay { position: fixed; right: 14px; bottom: 14px; z-index: 10000; font: 12px "DM Mono", monospace; padding: 8px 14px; border-radius: 999px; border: 0; background: #ff5a1f; color: #fff; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 </style>
-<div class="intro" id="intro"><div class="logo lockup"><div class="ln">HAZEL TAO</div><div class="lr">GRAPHIC DESIGNER</div></div></div>
+<div class="intro" id="intro"><div class="logo lockup"><div class="ln">HONGER (HAZEL) TAO</div><div class="lr">GRAPHIC DESIGNER</div></div></div>
 <button class="intro-replay" id="replay">再播一次 ↻</button>
 <script>
 (function () {

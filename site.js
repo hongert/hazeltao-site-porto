@@ -179,7 +179,7 @@
 			</div>
 			<div class="masthead">
 				<a class="logo" href="${ALT}index.html">${LOGO}</a>
-				<div class="name">${esc(S.fullName)}</div>
+				<div class="name">${esc(S.logoName || S.fullName)}</div>
 				<div class="role">${lang === 'zh' ? '平面设计师' : 'Graphic Designer'}</div>
 			</div>
 			<div class="cards">
@@ -343,7 +343,7 @@
 		nav.innerHTML = `
 			<header class="mnav-bar" id="top">
 				<div class="mnav-row">
-					<a class="mnav-brand" href="${ALT}index.html">${LOGO}<span>${esc(S.fullName)}</span></a>
+					<a class="mnav-brand" href="${ALT}index.html">${LOGO}<span>${esc(S.logoName || S.fullName)}</span></a>
 					${switchHTML()}
 				</div>
 				<nav class="mnav-links">
