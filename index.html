@@ -30,7 +30,7 @@
 		// 记住访客选的语言（EN / CN）
 		try { if (localStorage.getItem('lang') === 'zh') document.documentElement.lang = 'zh-Hans'; } catch (e) {}
 	</script>
-	<link rel="stylesheet" href="style.css?v=202611290528">
+	<link rel="stylesheet" href="style.css?v=202611290538">
 	<script>
 		// 黑/白背景跟着访客本地时间：晚上 7 点到凌晨 5 点是黑色，其余时间白色
 		// 手动点开关只在当前这一段时间内有效，到下一个 7 点 / 5 点就恢复自动
@@ -59,22 +59,24 @@
 
 <main class="content"></main>
 
-<script src="data.js?v=202611290528"></script>
-<script src="data.zh.js?v=202611290528"></script>
-<script src="sizes.js?v=202611290528"></script>
-<script src="site.js?v=202611290528"></script>
+<script src="data.js?v=202611290538"></script>
+<script src="data.zh.js?v=202611290538"></script>
+<script src="sizes.js?v=202611290538"></script>
+<script src="site.js?v=202611290538"></script>
 
 <!-- 开场：只有 logo，像一团墨慢慢聚合成清晰的 logo，停一会儿后整块淡出露出网站
      幕布跟网站底色一样（浅色白、深色黑）。第一次打开和每次刷新都会播；从网站里其他页面点回首页、或按后退时不播；点击或按任意键可跳过 -->
 <style>
 .intro { position: fixed; inset: 0; z-index: 9999; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
 	background: var(--bg, #fff); color: var(--text, #000); font-family: "Monument Grotesk Mono", "DM Mono", ui-monospace, monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
-.intro { filter: contrast(24); } /* 墨水效果：模糊的墨团在高对比下变成边缘清晰、会“聚合”的形状 */
+.intro.on { animation: inkc 2s linear both; } /* 墨水效果：模糊的墨团在高对比下“聚合”；聚合完成后把对比度降回正常，logo 边缘恢复平滑不毛糙 */
+@keyframes inkc { 0%, 62% { filter: contrast(24); } 100% { filter: contrast(1); } }
+.intro.on.out { animation: none; filter: none; }
 .intro svg { width: 88px; height: auto; fill: currentColor; display: block; opacity: 0; }
-.intro.on svg { animation: ink 2.2s cubic-bezier(.16,.6,.3,1) both; }
+.intro.on svg { animation: ink 1.5s cubic-bezier(.16,.6,.3,1) both; }
 @keyframes ink { 0% { opacity: 1; filter: blur(26px); transform: scale(.6); } 100% { opacity: 1; filter: blur(0); transform: scale(1); } }
 .intro.on.out svg { animation: inkout .38s ease forwards; }
-@keyframes inkout { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(8px); } } /* 先让 logo 淡出，幕布保持白/黑 */
+@keyframes inkout { from { opacity: 1; } to { opacity: 0; } } /* 先让 logo 淡出，幕布保持白/黑 */
 .intro.lift { transform: translateY(-100%); transition: transform .75s cubic-bezier(.7,0,.2,1); } /* 再把幕布整块往上拉开 */
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } }
 </style>
