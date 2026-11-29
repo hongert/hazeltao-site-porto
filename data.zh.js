@@ -46,6 +46,7 @@ window.ZH = {
 		'Packaging': '包装',
 		'Digital Design': '数字设计',
 		'Product Photography': '产品摄影',
+		'Field Research': '实地调研',
 		'Exhibition': '展览',
 		'Typography': '字体排印',
 		'Print': '印刷',

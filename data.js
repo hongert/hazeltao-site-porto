@@ -83,13 +83,14 @@ window.PROJECTS = [
 		title: 'Taohe',
 		subtitle: 'Branding Design',
 		year: 2026,
-		tags: ['Branding Design', 'Digital Design', 'Stationery', 'Packaging', 'Brand Application', 'Product Photography'],
+		tags: ['Branding Design', 'Field Research', 'Digital Design', 'Stationery', 'Packaging', 'Brand Application', 'Product Photography'],
 		services: ['Brand Strategy', 'Identity System', 'Packaging', 'E-commerce', 'Social'],
 		format: '',
 		cover: 'Taohe_social_3.jpg',
 		thumb: 'Taohe_logo_motion_frame.jpg',
 		media: [
 			'Taohe_logo_motion_FIN.mp4',
+			'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
 			'Taohe_mobile_site_v3.mp4', 'Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg', 'Taohe_product_web-copy.jpg',
 			'Taohe_Stationary_Mockup.jpg', 'Taohe_pencil_mockup.jpg', 'Taohe_File_envelope.jpg', 'Taohe_PostCard_Mockup.jpg',
 			'Taohe_package.jpg', 'Taohe_tape_mockup.jpg', 'taohe_boxes.jpg',
@@ -98,6 +99,11 @@ window.PROJECTS = [
 		],
 		// 按交付内容分组；顶部的 logo 动态属于品牌设计
 		sections: [
+			// 实地调研：在青藏高原用无人机拍的牦牛和羊群
+			{ tag: 'Field Research', rows: [
+				['Taohe_field_0021.mp4'],
+				['Taohe_field_0086.mp4'],
+			] },
 			{ tag: 'Digital Design', rows: [
 				['Taohe_mobile_site_v3.mp4'],
 				['Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg'],
