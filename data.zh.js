@@ -18,6 +18,7 @@ window.ZH = {
 		'Format': '规格',
 		'Credits': '署名',
 		'Next project': '下一个项目',
+		'Brand Concept': '品牌概念',
 		'Project not found.': '找不到这个项目。',
 		'I want to see...': '我想看……',
 		'Nothing matches that yet.': '暂时没有符合的项目。',

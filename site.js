@@ -504,7 +504,7 @@
 					<div class="prose"><div class="label">${T('About the project')}</div>${p.text.map((t) => `<p>${t}</p>`).join('')}</div>
 				</div>
 				<dl class="info">
-					<div><dd>${p.tags.map((t, i) => p.sections ? `<span class="dl-tag" data-i="${i}">${esc(t)}</span>` : esc(t)).join('<br>')}</dd></div>
+					<div><dd>${p.sections ? [`<span class="dl-tag" data-i="hero">${esc(T('Brand Concept'))}</span>`].concat(p.tags.map((t, i) => p.sections.some((s) => s.tag === (p.en || p).tags[i]) ? `<span class="dl-tag" data-i="${i}">${esc(t)}</span>` : '').filter(Boolean)).join('<br>') : p.tags.map(esc).join('<br>')}</dd></div>
 					${p.format ? `<div><dt>${T('Format')}</dt><dd>${p.format}</dd></div>` : ''}
 					${creditsHTML(p.credits)}
 				</dl>
@@ -526,7 +526,7 @@
 		content.querySelectorAll('.zoomable').forEach((el) => {
 			el.addEventListener('click', () => openLightbox(p.media, +el.dataset.i));
 		});
-		if (p.sections) spySections(String(Math.max(0, (p.en || p).tags.indexOf(p.heroTag))));
+		if (p.sections) spySections('hero'); // 顶部大图时高亮 Brand Concept
 	}
 
 	// 详情页：滚动到哪一组图片，左栏对应的交付内容就高亮（其余变灰）；点交付内容跳到那一组
