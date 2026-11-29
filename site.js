@@ -204,7 +204,7 @@
 					${item(zh ? '作品' : 'Work', ALT + 'all.html', '→', false)}
 					${item('Playground', 'playground.html', '→', false)}
 					<button class="side-drop" aria-expanded="false"><span>${zh ? '联系' : 'Contact'}</span><span>↓</span></button>
-					<div class="side-drop-body"><a href="mailto:${S.email}" title="${esc(S.email)}">say hi :)</a><a href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></div>
+					<div class="side-drop-body"><a class="ic-link" href="mailto:${S.email}" title="${esc(S.email)}"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect class="f" x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path class="k" d="M3 5.5 10 11l7-5.5"/></svg><span>say hi :)</span></a><a class="ic-link" href="https://www.instagram.com/${S.instagram}/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect class="f" x="3" y="3" width="14" height="14" rx="4"/><circle class="k" cx="10" cy="10" r="3.1"/><circle class="d" cx="14" cy="6" r=".9"/></svg><span>@${esc(S.instagram)}</span></a><a class="ic-link" href="Hazel_Tao_Resume.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path class="f" d="M5 2.5h6.5L15.5 6.5v11h-10.5z"/><path class="k" d="M7.5 9.5h5.5M7.5 12h5.5M7.5 14.5h3.5"/></svg><span>${zh ? '简历' : 'Resume'}</span></a></div>
 				</nav>`;
 		}
 		const drop = $('.side-drop', side);
