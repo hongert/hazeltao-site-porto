@@ -1433,7 +1433,8 @@ a:hover > .ic .d, a:focus-visible > .ic .d { fill: var(--knock, var(--bg)); }
 
 /* ===== About：个人照片（在引言下面，靠左；宽度跟 GRAPHIC DESIGNER 一样，右边和 R 对齐） ===== */
 body[data-page="about"] .about-head { width: max-content; max-width: 100%; justify-self: start; }
-body[data-page="about"] .about-title { font-size: 34px; }
+body[data-page="about"] .about-title { font-size: 30px; }
+body[data-page="about"] .cv p.lead { font-size: 14px; }
 .about-photo { margin: 22px 0 0; overflow: hidden; border-radius: calc(var(--radius) - 2px); width: 0; min-width: 100%; } /* width:0 让照片不撑宽标题区，min-width 再拉到和标题一样宽 */
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 30%; }
 @media (max-width: 760px) { body[data-page="about"] .about-title { font-size: 28px; } }
