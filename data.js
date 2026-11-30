@@ -153,10 +153,10 @@ window.PROJECTS = [
 		credits: 'Photography Credits: Kin Codel, Hazel Tao. Creative Director: Zaul Ocana',
 		// 幕后过程（process.html?p=taohe）：Logo / 视觉元素 / 色彩，每类按 那曲 NÁKU → Alt.340 → TAOHE 三个方向
 		process: [
-			// 参考 June Zhao：每类一排三张小图，从左到右 那曲 NÁKU → Alt. 340 → TAOHE
-			{ n: '01', title: 'Logo', text: ['Náku 那曲 · Alt. 340 · TAOHE'], rows: [['Taohe_proc_naku_logo.jpg', 'Taohe_proc_alt_logo.jpg', 'Taohe_proc_taohe_logo.jpg']] },
-			{ n: '02', title: 'Visual Elements', rows: [['Taohe_proc_naku_pattern.jpg', 'Taohe_proc_alt_pattern.jpg', 'Taohe_proc_taohe_pattern.jpg']] },
-			{ n: '03', title: 'Color Palette', rows: [['Taohe_proc_naku_color.jpg', 'Taohe_proc_alt_color.jpg', 'Taohe_proc_taohe_color.jpg']] },
+			// 节奏：一栏大图 → 两栏小图，交替排列；方向依次是 那曲 NÁKU、Alt. 340、TAOHE
+			{ n: '01', title: 'Logo', rows: [['Taohe_proc_naku_logo.jpg'], ['Taohe_proc_alt_logo.jpg', 'Taohe_proc_taohe_logo.jpg']] },
+			{ n: '02', title: 'Visual Elements', rows: [['Taohe_proc_naku_pattern.jpg'], ['Taohe_proc_alt_pattern.jpg', 'Taohe_proc_taohe_pattern.jpg']] },
+			{ n: '03', title: 'Color Palette', rows: [['Taohe_proc_naku_color.jpg'], ['Taohe_proc_alt_color.jpg', 'Taohe_proc_taohe_color.jpg']] },
 		],
 	},
 	{
