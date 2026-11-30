@@ -46,7 +46,7 @@
 	// 防止孤字（widow）：把最后两个英文单词，或最后两个中文字绑在一起不换行
 	const nw = (s) => { s = String(s); if (s.trim().split(/\s+/).length <= 2) return '<span class="nw">' + esc(s) + '</span>'; const m = s.match(/(?:^|\s)((?:in|of|the|a|an|to|for|and|on|at|&)\s+\S+\s+\S+)$/i) || s.match(/\S+\s+\S+$/) || s.match(/[　-鿿＀-￯]{2}$/); if (!m) return esc(s); const k = m[1] || m[0]; const i = s.length - k.length; return esc(s.slice(0, i)) + '<span class="nw">' + esc(k) + '</span>'; };
 	// 手机首页：指定标题的换行位置（只在标题文字一致时生效）
-	const M_BREAKS = { 'sweetness-in-four-seasons': ['Sweetness in', 'Four Seasons'], 'serenseek': ['‘Serenseek’', '寻真'], 'wuzhen-theater-festival': ['Wuzhen Theater', 'Festival'] };
+	const M_BREAKS = { 'sweetness-in-four-seasons': ['Sweetness in', 'Four Seasons'], 'wuzhen-theater-festival': ['Wuzhen Theater', 'Festival'] };
 	const homeTitle = (p) => { const b = M_BREAKS[p.slug]; if (b && b.join(' ') === String(p.title).trim()) return b.map((x) => '<span class="nw">' + esc(x) + '</span>').join(' <br class="m-br">'); return nw(p.title); };
 	// 交付项：每一项不拆开；最后一项是单个词时，和前一项绑在一起
 	const nwTags = (tags) => tags.map((x) => '<span class="nw">' + esc(x) + ',</span>').join(' ').replace(/,<\/span>$/, '</span>');
@@ -515,6 +515,8 @@
 				<a class="see-process" href="${PROC ? link(p) : 'process.html?p=' + encodeURIComponent(p.slug)}"><span>${PROC ? T('Close process') : T('See process')}</span><span class="sp-sign">${PROC ? '−' : '+'}</span></a>
 				<a class="next" href="${link(next)}"><span><span class="muted">${T('Next project')}</span><br><span class="nt">${esc(next.title)}</span></span>${'<span class="pill round">' + icons.arrow + '</span>'}</a>
 			</div>`;
+		// 手机：标题 + 类别居中放在最上面（参考 ordinarypeople.info 的详情页），文字放到图片后面
+		const headMobile = `<div class="p-head-mobile"><h1>${nw(p.title)}</h1><p>${p.tags.map((t) => '<span class="nw">' + esc(t) + '</span>').join('<span class="sep"> | </span>')}</p></div>`;
 		const sideSlot = $('.side .side-nav-list');
 		if (sideSlot) {
 			sideSlot.className = 'side-project';
@@ -538,16 +540,17 @@
 					${(st.rows || []).map(prow).join('')}
 				</section>`).join('')
 				: `<div class="card prose proc-empty"><div class="label">${T('Behind the scenes')}</div><p>${T('Process coming soon.')}</p></div>`;
-			content.innerHTML = `${mobileTop()}<div class="p-text-mobile">${textHTML}</div>${body}`;
+			content.innerHTML = `${mobileTop()}${headMobile}${body}<div class="p-text-mobile">${textHTML}</div>`;
 			watchVideos(content);
 			content.querySelectorAll('.proc-media').forEach((el) => el.addEventListener('click', () => openLightbox(document.documentElement.dataset.theme === 'dark' ? plist.map((m) => (SIZES[dk(m)] ? dk(m) : m)) : plist, +el.dataset.pi))); // 点图放大
 			return;
 		}
 		content.innerHTML = `
 			${mobileTop()}
+			${headMobile}
 			${media(p.media[0], p.grid === 2 && SIZES[p.media[0]] ? ratio(p.media[0]) : undefined).replace('class="media ', 'class="media p-hero ')}
-			<div class="p-text-mobile">${textHTML}</div>
 			${blocks.join('')}
+			<div class="p-text-mobile">${textHTML}</div>
 			<div class="p-text-mobile p-next-mobile"><div class="p-text">${(textHTML.match(/<a class="next"[\s\S]*?<\/a>/) || [''])[0]}</div></div>`;
 		if (p.syncVideos) content.querySelectorAll('video').forEach((v) => (v.dataset.sync = ''));
 		watchVideos(content);
