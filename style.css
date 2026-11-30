@@ -1490,11 +1490,11 @@ body[data-page="about"] .content > .about-top { grid-template-columns: minmax(0,
 body[data-page="home"] .side{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"mast tog" "nav nav";align-items:center;column-gap:12px;padding:22px 14px 0!important;position:relative}
 body[data-page="home"] .side .topline{grid-area:tog;margin:0!important;padding:0!important;position:static!important;width:auto!important;justify-content:flex-end}
 body[data-page="home"] .side .topline .toggles{transform:scale(.85);transform-origin:right center}
-body[data-page="home"] .side .masthead{grid-area:mast;display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-items:center;text-align:left!important;margin:0!important;padding:0!important}
-body[data-page="home"] .side .masthead .logo{grid-row:1/3;width:40px!important;height:40px!important;margin:0!important}
+body[data-page="home"] .side .masthead{grid-area:mast;display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:4px;align-items:center;text-align:left!important;margin:0!important;padding:0!important}
+body[data-page="home"] .side .masthead .logo{grid-row:1/3;width:32px!important;height:32px!important;margin:0!important}
 body[data-page="home"] .side .masthead .logo svg{width:100%!important;height:100%!important}
-body[data-page="home"] .side .masthead .name{font-size:13px!important;white-space:nowrap;margin:0!important;align-self:end;letter-spacing:.02em;line-height:1.1}
-body[data-page="home"] .side .masthead .role{font-size:10px!important;margin:0!important;align-self:start;left:0!important;line-height:1.2}
+body[data-page="home"] .side .masthead .name{font-size:12px!important;white-space:nowrap;margin:0!important;align-self:end;letter-spacing:.02em;line-height:1.1}
+body[data-page="home"] .side .masthead .role{font-size:9px!important;margin:0!important;align-self:start;left:0!important;line-height:1.2}
 body[data-page="home"] .side .side-nav-list{grid-area:nav;margin:22px 0 0!important;padding:0!important;position:relative}
 body[data-page="home"] .side .side-links{display:grid!important;grid-template-columns:repeat(4,auto);justify-content:space-between;border-top:1px solid var(--line,rgba(127,127,127,.3));border-bottom:1px solid var(--line,rgba(127,127,127,.3));padding:0!important}
 body[data-page="home"] .side .side-links>a,body[data-page="home"] .side .side-links>.side-drop{border:0!important;padding:14px 0!important;width:auto!important;font-size:12px!important;justify-content:flex-start!important;text-align:left}
