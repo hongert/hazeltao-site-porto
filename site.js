@@ -49,6 +49,8 @@
 	const M_BREAKS = { 'sweetness-in-four-seasons': ['Sweetness in', 'Four Seasons'], 'wuzhen-theater-festival': ['Wuzhen Theater', 'Festival'] };
 	const homeTitle = (p) => { const b = M_BREAKS[p.slug]; if (b && b.join(' ') === String(p.title).trim()) return b.map((x) => '<span class="nw">' + esc(x) + '</span>').join(' <br class="m-br">'); return nw(p.title); };
 	// 交付项：每一项不拆开；最后一项是单个词时，和前一项绑在一起
+	// 手机首页卡片：类别只显示最主要的两个
+	const HOME_TAGS = { arboretum: ['Branding Design', 'Exhibit Design'], taohe: ['Branding Design', 'Merchandise'] };
 	const nwTags = (tags) => tags.map((x) => '<span class="nw">' + esc(x) + ',</span>').join(' ').replace(/,<\/span>$/, '</span>');
 	const store = {
 		get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -294,7 +296,7 @@
 			</div>`;
 		content.innerHTML = hero + `<div class="home-grid">${P.map((p) => `
 			<a class="card feature" href="${link(p)}">
-				<div class="feat-head"><h2>${homeTitle(p)}</h2><span class="deliv">${nwTags(p.tags)}</span></div>
+				<div class="feat-head"><h2>${homeTitle(p)}</h2><span class="deliv${HOME_TAGS[p.slug] ? ' has-m' : ''}">${nwTags(p.tags)}</span>${HOME_TAGS[p.slug] ? `<span class="deliv deliv-m">${nwTags(HOME_TAGS[p.slug].map(term))}</span>` : ''}</div>
 				<div class="media">${mediaTag(p.media[0], false).replace(/^<(img|video)/, '<$1' + pos(p))}</div>
 			</a>`).join('')}</div>`;
 		// 首页卡片和项目页顶部用同一张（可能是视频）
