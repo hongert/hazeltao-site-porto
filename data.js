@@ -63,7 +63,7 @@ window.PROJECTS = [
 			] },
 			{ tag: 'Merchandise', rows: [
 				['GS3_FA25_HazelTao_Swag2.jpg', 'GS3_FA25_HazelTao_3D-Application1.jpg'],
-				['GS3_FA25_HazelTao_swag4.jpg', 'GS3_FA25_-HazelTao_Swag1.jpg'],
+				['GS3_FA25_-HazelTao_Swag1.jpg', 'GS3_FA25_HazelTao_swag4.jpg'],
 			] },
 			{ tag: 'Exhibit Design', rows: [
 				['J-A-Long-LED-Motion.mp4'],
@@ -84,7 +84,7 @@ window.PROJECTS = [
 			"The letterforms stretch in different proportions, the way plants grow at different speeds. Paired with macro photography, they make the garden feel close and alive.",
 			"I first planned a pop-up with weekly workshops. Then I found the Arboretum’s calendar already full: movie nights, watercolor classes. The garden wasn’t short on things to do; people my age just didn’t know about them. So the project became about visibility: merchandise, a website, and a conceptual collaboration with LA artist Jennifer Steinkamp, whose projections of trees and flowers sit between nature and spectacle.",
 		],
-		credits: 'Photography Credits: Yizhang Ding, @Bleachfeel, Jennifer Steinkamp',
+		credits: 'Photography Credits: Yizhang Ding, Jennifer Steinkamp',
 	},
 	{
 		slug: 'taohe',

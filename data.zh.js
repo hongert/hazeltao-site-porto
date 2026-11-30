@@ -83,7 +83,7 @@ window.ZH = {
 		'arboretum': {
 			title: '植物园',
 			subtitle: '品牌重塑提案',
-			credits: '摄影：Yizhang Ding、@Bleachfeel、Jennifer Steinkamp',
+			credits: '摄影：Yizhang Ding、Jennifer Steinkamp',
 			text: [
 			"为<a href=\"https://arboretum.org/\">洛杉矶郡植物园（LA Arboretum &amp; Botanic Garden）</a>所做的品牌重塑提案，面向洛杉矶郡的千禧一代和 Z 世代。我保留了孔雀和园区原有的配色，重新塑造而不是替换。",
 				"字母以不同的比例拉伸，就像植物以不同的速度生长。搭配微距摄影，让这座植物园显得亲近而鲜活。",
