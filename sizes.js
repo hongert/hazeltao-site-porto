@@ -1,5 +1,14 @@
 // 图片尺寸（宽/高），用于网格排版。新加图片可以不写，会按横图处理
 window.SIZES = {
+	'Taohe_proc_alt_color.jpg': [1600, 832],
+	'Taohe_proc_alt_logo.jpg': [1600, 1395],
+	'Taohe_proc_alt_pattern.jpg': [1600, 386],
+	'Taohe_proc_naku_color.jpg': [1600, 1322],
+	'Taohe_proc_naku_logo.jpg': [1600, 806],
+	'Taohe_proc_naku_pattern.jpg': [1600, 1081],
+	'Taohe_proc_taohe_color.jpg': [1600, 1059],
+	'Taohe_proc_taohe_logo.jpg': [1600, 1021],
+	'Taohe_proc_taohe_pattern.jpg': [1600, 603],
 	'Taohe_field_0079.mp4': [1920, 1080],
 	'Taohe_field_C9054c.mp4': [1920, 1080],
 	'Taohe_field_C9025b.mp4': [1920, 1080],
