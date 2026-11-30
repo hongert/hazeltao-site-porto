@@ -1533,3 +1533,8 @@ body[data-page="project"] .mobile-top>.toggles:last-child{transform:scale(.8);tr
 @media (max-width:760px){.p-head-mobile{display:block}}
 .deliv-m{display:none}
 @media (max-width:760px){.home-grid .feature .feat-head .deliv.deliv-m{display:block!important}}
+/* 手机 About：不用多栏排版（iOS Safari 在多栏里 sticky 顶栏会跑到中间），顶栏固定在最上面 */
+@media (max-width:760px){
+body[data-page="about"] .content{columns:auto!important;column-count:auto!important;display:flex!important;flex-direction:column}
+body[data-page="about"] .mobile-top,body[data-page="all"] .mobile-top,body[data-page="project"] .mobile-top{position:sticky!important;top:0!important;order:-1}
+}
