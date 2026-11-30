@@ -267,7 +267,7 @@
 
 	function mobileTop() {
 		return `<div class="topline mobile-top">
-			<span class="toggles">${backBtn()}<a class="pill" href="${ALT}index.html">${esc(S.name)}</a>${allBtn()}</span>
+			<span class="toggles">${backBtn()}<a class="pill round home-logo" href="${ALT}index.html" aria-label="${esc(S.name)}">${LOGO}</a>${allBtn()}</span>
 			${switchHTML()}
 		</div>`;
 	}
@@ -540,7 +540,7 @@
 					${(st.rows || []).map(prow).join('')}
 				</section>`).join('')
 				: `<div class="card prose proc-empty"><div class="label">${T('Behind the scenes')}</div><p>${T('Process coming soon.')}</p></div>`;
-			content.innerHTML = `${mobileTop()}${headMobile}${body}<div class="p-text-mobile">${textHTML}</div>`;
+			content.innerHTML = `${mobileTop()}${headMobile}<div class="p-text-mobile">${textHTML}</div>${body}`;
 			watchVideos(content);
 			content.querySelectorAll('.proc-media').forEach((el) => el.addEventListener('click', () => openLightbox(document.documentElement.dataset.theme === 'dark' ? plist.map((m) => (SIZES[dk(m)] ? dk(m) : m)) : plist, +el.dataset.pi))); // 点图放大
 			return;
@@ -548,14 +548,14 @@
 		content.innerHTML = `
 			${mobileTop()}
 			${headMobile}
+			<div class="p-text-mobile">${textHTML}</div>
 			${media(p.media[0], p.grid === 2 && SIZES[p.media[0]] ? ratio(p.media[0]) : undefined).replace('class="media ', 'class="media p-hero ')}
 			${blocks.join('')}
-			<div class="p-text-mobile">${textHTML}</div>
 			<div class="p-text-mobile p-next-mobile"><div class="p-text">${(textHTML.match(/<a class="next"[\s\S]*?<\/a>/) || [''])[0]}</div></div>`;
 		// 手机：图片重新排成“大 小小 大 小小”的节奏（一张通栏、两张并排交替），避免连着好几排两列
 		if (matchMedia('(max-width: 760px)').matches) {
 			const hero = content.querySelector('.p-hero');
-			const tail = content.querySelector('.p-text-mobile');
+			const tail = content.querySelector('.p-next-mobile');
 			const units = [...content.querySelectorAll('.zoomable')].filter((el) => el !== hero).map((el) => {
 				const m = p.media[+el.dataset.i];
 				const unit = el.parentElement.classList.contains('matted') ? el.parentElement : el;
