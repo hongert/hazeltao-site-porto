@@ -504,7 +504,7 @@
 			<div class="p-text">
 				<div class="p-first">
 					<div class="p-title"><h1>${nw(p.title)}</h1><p>${nw(p.subtitle)}</p></div>
-					<div class="prose"><div class="label">${T('About the project')}</div>${p.text.map((t) => `<p>${t}</p>`).join('')}</div>
+					${PROC ? '' : `<div class="prose"><div class="label">${T('About the project')}</div>${p.text.map((t) => `<p>${t}</p>`).join('')}</div>`}
 				</div>
 				${PROC ? `<dl class="info proc-index"><div><dd>${stages.map((st, k) => `<a class="proc-link" href="#proc-${k}"><span class="muted">${esc(st.n || String(k + 1).padStart(2, '0'))}</span> ${esc(st.title || '')}</a>`).join('<br>')}</dd></div></dl>` : ''}
 				<dl class="info"${PROC ? ' hidden' : ''}>
@@ -559,14 +559,15 @@
 			const units = [...content.querySelectorAll('.zoomable')].filter((el) => el !== hero).map((el) => {
 				const m = p.media[+el.dataset.i];
 				const unit = el.parentElement.classList.contains('matted') ? el.parentElement : el;
-				return { el, unit, r: ratio(m) };
+				return { el, unit, r: ratio(m), v: isVideo(m) };
 			});
 			let node = hero ? hero.nextElementSibling : null;
 			while (node && node !== tail) { const nx = node.nextElementSibling; node.remove(); node = nx; }
 			const frag = document.createDocumentFragment();
 			let k = 0, big = false; // 第一张大图之后先接两张并排
 			while (k < units.length) {
-				if (big || k === units.length - 1) {
+				// 视频 / 动态一律通栏大图
+				if (big || k === units.length - 1 || units[k].v || units[k + 1].v) {
 					const u = units[k++];
 					u.el.style.aspectRatio = u.r.toFixed(3);
 					frag.appendChild(u.unit);
@@ -583,7 +584,7 @@
 					frag.appendChild(row);
 					k += 2;
 				}
-				big = !big;
+				big = !frag.lastChild.classList.contains('m-pair') ? false : true;
 			}
 			content.insertBefore(frag, tail);
 			let wasM = true;
