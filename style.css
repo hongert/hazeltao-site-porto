@@ -1468,3 +1468,10 @@ body[data-page="about"] .about-pair .about-body { max-width: none; margin: 0 !im
 .proc-media img, .proc-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .info[hidden] { display: none !important; }
 .proc-index:has(dd:empty) { display: none; }
+
+/* About 顶部一行：About me 约占 2/3，Education 约 1/3；照片和正文按 1 : 1.25 分 */
+body[data-page="about"] .content > .about-top { grid-template-columns: minmax(0, 2.17fr) minmax(0, 1fr); }
+.about-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; }
+@media (max-width: 1000px) { body[data-page="about"] .content > .about-top { grid-template-columns: 1fr; } }
+/* 首页小卡片：标题和交付内容的宽度 = 图片宽度（去掉左右 4px 内边距，排满再换行） */
+@media (min-width: 761px) { .home-grid .feature .feat-head { padding: 0; } .home-grid .feature .deliv { max-width: none; width: 100%; } }
