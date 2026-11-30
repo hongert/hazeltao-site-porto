@@ -85,6 +85,14 @@ window.PROJECTS = [
 			"I first planned a pop-up with weekly workshops. Then I found the Arboretum’s calendar already full: movie nights, watercolor classes. The garden wasn’t short on things to do; people my age just didn’t know about them. So the project became about visibility: merchandise, a website, and a conceptual collaboration with LA artist Jennifer Steinkamp, whose projections of trees and flowers sit between nature and spectacle.",
 		],
 		credits: 'Photography Credits: Yizhang Ding, Jennifer Steinkamp',
+		// 过程页：一栏大图 → 两栏小图，交替排列（和 Taohe 一样，黑色模式自动换 _dark 版本）
+		process: [
+			{ n: '01', title: 'Logo', rows: [['Arboretum_proc_logo_explore.jpg'], ['Arboretum_proc_logo_marks.jpg', 'Arboretum_proc_logo_monogram.jpg'], ['Arboretum_proc_logo_wordmarks.jpg'], { solo: 'Arboretum_proc_logo_stencil.jpg', width: '60%' }] },
+			{ n: '02', title: 'Color Palette', rows: [{ solo: 'Arboretum_proc_color.jpg', width: '60%' }] },
+			{ n: '03', title: 'Pattern Exploration', rows: [['Arboretum_proc_pattern_collage.jpg'], ['Arboretum_proc_pattern_blue.jpg', 'Arboretum_proc_pattern_green.jpg'], ['Arboretum_proc_pattern_tiles.jpg'], { solo: 'Arboretum_proc_pattern_motifs.jpg', width: '60%', align: 'right' }] },
+			{ n: '04', title: 'Icon', rows: [['Arboretum_proc_icon_wayfinding.jpg'], ['Arboretum_proc_icon_set.jpg', 'Arboretum_proc_icon_line.jpg']] },
+			{ n: '05', title: 'Typeface', rows: [['Arboretum_proc_type_tests.jpg'], ['Arboretum_proc_type_lockups.jpg', 'Arboretum_proc_type_tagline.jpg'], ['Arboretum_proc_type_specimen.jpg'], { solo: 'Arboretum_proc_type_card.jpg', width: '60%', align: 'right' }] },
+		],
 	},
 	{
 		slug: 'taohe',
