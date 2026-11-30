@@ -156,7 +156,7 @@ window.PROJECTS = [
 			// 节奏：一栏大图 → 两栏小图，交替排列；方向依次是 那曲 NÁKU、Alt. 340、TAOHE
 			{ n: '01', title: 'Logo', rows: [['Taohe_proc_naku_logo.jpg'], ['Taohe_proc_alt_logo.jpg', 'Taohe_proc_taohe_logo.jpg']] },
 			{ n: '02', title: 'Visual Elements', rows: [['Taohe_proc_naku_pattern.jpg'], ['Taohe_proc_alt_pattern.jpg', 'Taohe_proc_taohe_pattern.jpg']] },
-			{ n: '03', title: 'Color Palette', rows: [['Taohe_proc_naku_color.jpg'], ['Taohe_proc_alt_color.jpg', 'Taohe_proc_taohe_color.jpg']] },
+			{ n: '03', title: 'Color Palette', rows: [['Taohe_proc_naku_color.png'], ['Taohe_proc_alt_color.png', 'Taohe_proc_taohe_color.png']] },
 		],
 	},
 	{
