@@ -96,7 +96,11 @@
 	if (skip || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
 	el.hidden = false;
 	requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
-	var done = false, timer = setTimeout(close, HOLD);
+	// 计时从动画真正开始播放时算起（手机加载慢时，不会因为提前计时而显得变快/被截短），保证手机和电脑看到的节奏一样
+	var done = false, timer = null, started = false;
+	function startHold() { if (started) return; started = true; timer = setTimeout(close, HOLD); }
+	el.querySelector('svg').addEventListener('animationstart', startHold);
+	setTimeout(startHold, 6000); // 保险：万一动画事件没触发，6 秒后也会开始计时
 	function close() {
 		if (done) return; done = true;
 		clearTimeout(timer);
