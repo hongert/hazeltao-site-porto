@@ -1511,10 +1511,11 @@ body[data-page="home"] .side .side-drop-body{position:absolute;top:100%;right:0;
 .p-head-mobile{display:block;text-align:center;padding:30px 4px 34px}
 .p-head-mobile h1{font-size:26px;line-height:1.15;margin:0 0 12px;font-weight:inherit}
 .p-head-mobile p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
-.p-head-mobile .sep{opacity:.6}
+.p-head-mobile .sep{display:inline-block;margin:0 .7em}
 body[data-page="project"] .content{padding:0 14px 14px!important;gap:10px}
 body[data-page="project"] .mobile-top{margin:0 -14px!important;padding:12px 14px!important}
 body[data-page="project"] .content .media{border-radius:6px}
+body[data-page="project"] .content .jrow{gap:10px}
 body[data-page="project"] .p-text-mobile{margin-top:24px}
 body[data-page="project"] .p-text-mobile .p-title{display:none}
 body[data-page="project"] .p-text-mobile .info>div:first-child{display:none}

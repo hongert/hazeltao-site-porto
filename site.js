@@ -516,7 +516,7 @@
 				<a class="next" href="${link(next)}"><span><span class="muted">${T('Next project')}</span><br><span class="nt">${esc(next.title)}</span></span>${'<span class="pill round">' + icons.arrow + '</span>'}</a>
 			</div>`;
 		// 手机：标题 + 类别居中放在最上面（参考 ordinarypeople.info 的详情页），文字放到图片后面
-		const headMobile = `<div class="p-head-mobile"><h1>${nw(p.title)}</h1><p>${p.tags.map((t) => '<span class="nw">' + esc(t) + '</span>').join('<span class="sep"> | </span>')}</p></div>`;
+		const headMobile = `<div class="p-head-mobile"><h1>${nw(p.title)}</h1><p>${p.tags.map((t) => '<span class="nw">' + esc(t) + '</span>').join('<span class="sep">·</span>')}</p></div>`;
 		const sideSlot = $('.side .side-nav-list');
 		if (sideSlot) {
 			sideSlot.className = 'side-project';
@@ -552,6 +552,43 @@
 			${blocks.join('')}
 			<div class="p-text-mobile">${textHTML}</div>
 			<div class="p-text-mobile p-next-mobile"><div class="p-text">${(textHTML.match(/<a class="next"[\s\S]*?<\/a>/) || [''])[0]}</div></div>`;
+		// 手机：图片重新排成“大 小小 大 小小”的节奏（一张通栏、两张并排交替），避免连着好几排两列
+		if (matchMedia('(max-width: 760px)').matches) {
+			const hero = content.querySelector('.p-hero');
+			const tail = content.querySelector('.p-text-mobile');
+			const units = [...content.querySelectorAll('.zoomable')].filter((el) => el !== hero).map((el) => {
+				const m = p.media[+el.dataset.i];
+				const unit = el.parentElement.classList.contains('matted') ? el.parentElement : el;
+				return { el, unit, r: ratio(m) };
+			});
+			let node = hero ? hero.nextElementSibling : null;
+			while (node && node !== tail) { const nx = node.nextElementSibling; node.remove(); node = nx; }
+			const frag = document.createDocumentFragment();
+			let k = 0, big = false; // 第一张大图之后先接两张并排
+			while (k < units.length) {
+				if (big || k === units.length - 1) {
+					const u = units[k++];
+					u.el.style.aspectRatio = u.r.toFixed(3);
+					frag.appendChild(u.unit);
+				} else {
+					const row = document.createElement('div');
+					row.className = 'jrow m-pair';
+					[units[k], units[k + 1]].forEach((u) => {
+						const d = document.createElement('div');
+						d.style.flex = u.r.toFixed(3);
+						u.el.style.aspectRatio = u.r.toFixed(3);
+						d.appendChild(u.unit);
+						row.appendChild(d);
+					});
+					frag.appendChild(row);
+					k += 2;
+				}
+				big = !big;
+			}
+			content.insertBefore(frag, tail);
+			let wasM = true;
+			addEventListener('resize', () => { if (wasM && innerWidth > 760) { wasM = false; location.reload(); } });
+		}
 		if (p.syncVideos) content.querySelectorAll('video').forEach((v) => (v.dataset.sync = ''));
 		watchVideos(content);
 		content.querySelectorAll('.zoomable').forEach((el) => {
