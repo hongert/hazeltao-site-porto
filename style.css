@@ -1477,3 +1477,8 @@ body[data-page="about"] .content > .about-top { grid-template-columns: minmax(0,
 @media (min-width: 761px) { .home-grid .feature .feat-head { padding: 0; } .home-grid .feature .deliv { max-width: none; width: 100%; } }
 /* See Process / Close Process：Title Case，不全大写 */
 .see-process { text-transform: capitalize; letter-spacing: 0; }
+
+/* 过程页图片：白色模式用浅灰底版本，黑色模式换成深灰底版本（和卡片同色） */
+.proc-media .pd { display: none; }
+:root[data-theme="dark"] .proc-media .pl { display: none; }
+:root[data-theme="dark"] .proc-media .pd { display: block; }

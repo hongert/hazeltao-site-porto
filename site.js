@@ -522,9 +522,13 @@
 		}
 		if (PROC) {
 			// 过程页：编号小标题 + 文字 + 图片（同一排的图等高、按原比例分配宽度）
-			const plist = stages.flatMap((st) => (st.rows || []).flat());
-			const pm = (m) => `<div class="media proc-media zoomable" data-pi="${plist.indexOf(m)}"${SIZES[m] ? ` style="aspect-ratio:${ratio(m).toFixed(3)}"` : ''}>${mediaTag(m, false)}</div>`;
-			const prow = (r) => (Array.isArray(r) && r.length > 1
+			const plist = stages.flatMap((st) => (st.rows || []).flatMap((r) => (r && r.solo ? [r.solo] : [].concat(r))));
+			// 有 _dark 版本的图：黑色模式下换成深灰底的版本
+			const dk = (m) => m.replace(/(\.\w+)$/, '_dark$1');
+			const pm = (m) => `<div class="media proc-media zoomable" data-pi="${plist.indexOf(m)}"${SIZES[m] ? ` style="aspect-ratio:${ratio(m).toFixed(3)}"` : ''}>${SIZES[dk(m)] ? mediaTag(m, false).replace('<img ', '<img class="pl" ') + mediaTag(dk(m), false).replace('<img ', '<img class="pd" ') : mediaTag(m, false)}</div>`;
+			const prow = (r) => (r && r.solo
+				? `<div class="solo-off" style="width:${r.width || '60%'};margin-${r.align === 'right' ? 'left' : 'right'}:auto">${pm(r.solo)}</div>`
+				: Array.isArray(r) && r.length > 1
 				? `<div class="jrow">${r.map((m) => `<div style="flex:${ratio(m).toFixed(3)}">${pm(m)}</div>`).join('')}</div>`
 				: pm(Array.isArray(r) ? r[0] : r));
 			const body = stages.length
@@ -536,7 +540,7 @@
 				: `<div class="card prose proc-empty"><div class="label">${T('Behind the scenes')}</div><p>${T('Process coming soon.')}</p></div>`;
 			content.innerHTML = `${mobileTop()}<div class="p-text-mobile">${textHTML}</div>${body}`;
 			watchVideos(content);
-			content.querySelectorAll('.proc-media').forEach((el) => el.addEventListener('click', () => openLightbox(plist, +el.dataset.pi))); // 点图放大
+			content.querySelectorAll('.proc-media').forEach((el) => el.addEventListener('click', () => openLightbox(document.documentElement.dataset.theme === 'dark' ? plist.map((m) => (SIZES[dk(m)] ? dk(m) : m)) : plist, +el.dataset.pi))); // 点图放大
 			return;
 		}
 		content.innerHTML = `
