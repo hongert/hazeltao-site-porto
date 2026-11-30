@@ -91,15 +91,13 @@ window.PROJECTS = [
 		title: 'Taohe',
 		subtitle: 'Branding Design',
 		year: 2026,
-		tags: ['Branding Design', 'Field Research', 'Digital Design', 'Stationery', 'Packaging', 'Brand Application', 'Product Photography'],
+		tags: ['Branding Design', 'Digital Design', 'Stationery', 'Packaging', 'Brand Application', 'Product Photography'],
 		services: ['Brand Strategy', 'Identity System', 'Packaging', 'E-commerce', 'Social'],
 		format: '',
 		cover: 'Taohe_social_3.jpg',
 		thumb: 'Taohe_logo_motion_frame.jpg',
 		media: [
 			'Taohe_logo_motion_FIN.mp4',
-			'Taohe_field_0079.mp4', 'Taohe_field_0021.mp4', 'Taohe_field_0086.mp4',
-			'Taohe_field_C9054c.mp4', 'Taohe_field_C9025b.mp4', 'Taohe_field_C9044b.mp4', 'Taohe_field_C8984.mp4',
 			'Taohe_mobile_site_v3.mp4', 'Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg', 'Taohe_product_web-copy.jpg',
 			'Taohe_Stationary_Mockup.jpg', 'Taohe_pencil_mockup.jpg', 'Taohe_File_envelope.jpg', 'Taohe_PostCard_Mockup.jpg',
 			'Taohe_package.jpg', 'Taohe_tape_mockup.jpg', 'taohe_boxes.jpg',
@@ -108,16 +106,6 @@ window.PROJECTS = [
 		],
 		// 按交付内容分组；顶部的 logo 动态属于品牌设计
 		sections: [
-			// 实地调研：青藏高原的牧场和牦牛、羊群（无人机），以及羊毛加工
-			{ tag: 'Field Research', rows: [
-				['Taohe_field_0079.mp4'],
-				['Taohe_field_0021.mp4'],
-				['Taohe_field_0086.mp4'],
-				// 羊毛加工：手、梳毛机、原毛（Sony S-Log3 已还原成正常色彩）
-				['Taohe_field_C9054c.mp4', 'Taohe_field_C9025b.mp4'],
-				['Taohe_field_C9044b.mp4'],
-				['Taohe_field_C8984.mp4'],
-			] },
 			{ tag: 'Digital Design', rows: [
 				['Taohe_mobile_site_v3.mp4'],
 				['Taohe_social_3.jpg', 'Taohe_Instagram_Story.jpg'],
@@ -153,10 +141,11 @@ window.PROJECTS = [
 		credits: 'Photography Credits: Kin Codel, Hazel Tao. Creative Director: Zaul Ocana',
 		// 幕后过程（process.html?p=taohe）：Logo / 视觉元素 / 色彩，每类按 那曲 NÁKU → Alt.340 → TAOHE 三个方向
 		process: [
-			// 节奏：一栏大图 → 两栏小图，交替排列；方向依次是 那曲 NÁKU、Alt. 340、TAOHE
-			{ n: '01', title: 'Logo', rows: [['Taohe_proc_naku_logo.jpg'], ['Taohe_proc_alt_logo.jpg', 'Taohe_proc_taohe_logo.jpg']] },
-			{ n: '02', title: 'Visual Elements', rows: [['Taohe_proc_naku_pattern.jpg'], ['Taohe_proc_alt_pattern.jpg', 'Taohe_proc_taohe_pattern.jpg']] },
-			{ n: '03', title: 'Color Palette', rows: [['Taohe_proc_naku_color.png'], ['Taohe_proc_alt_color.png', 'Taohe_proc_taohe_color.png']] },
+			// 01 实地调研视频（从项目页移来）；之后 节奏：一栏大图 → 两栏小图，交替排列；方向依次是 那曲 NÁKU、Alt. 340、TAOHE
+			{ n: '01', title: 'Field Research', rows: [['Taohe_field_0079.mp4'], ['Taohe_field_0021.mp4'], ['Taohe_field_0086.mp4'], ['Taohe_field_C9054c.mp4', 'Taohe_field_C9025b.mp4'], ['Taohe_field_C9044b.mp4'], ['Taohe_field_C8984.mp4']] },
+			{ n: '02', title: 'Logo', rows: [['Taohe_proc_naku_logo.jpg'], ['Taohe_proc_alt_logo.jpg', 'Taohe_proc_taohe_logo.jpg']] },
+			{ n: '03', title: 'Visual Elements', rows: [['Taohe_proc_naku_pattern.jpg'], ['Taohe_proc_alt_pattern.jpg', 'Taohe_proc_taohe_pattern.jpg']] },
+			{ n: '04', title: 'Color Palette', rows: [['Taohe_proc_naku_color.png'], ['Taohe_proc_alt_color.png', 'Taohe_proc_taohe_color.png']] },
 		],
 	},
 	{
